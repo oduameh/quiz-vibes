@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover your dominant personality type with this fun quiz! Are you a Leader, Creative, Analyst, or Diplomat? Find out in 3 minutes.">
+    <meta name="keywords" content="personality type quiz, MBTI, personality test, what personality am I">
+    
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="What's Your Dominant Personality Type? | QuizVibes">
+    <meta property="og:description" content="Are you a Leader, Creative, Analyst, or Diplomat? Take this 3-minute quiz to find out!">
+    
+    <title>What's Your Dominant Personality Type? | QuizVibes</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3212022468120924"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="/" class="logo">
+                <span class="logo-icon">🧠</span>
+                <span class="logo-text">QuizVibes</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="quiz-page">
+        <div class="container">
+            <!-- Quiz Intro -->
+            <div class="quiz-intro" id="quiz-intro">
+                <div class="quiz-header">
+                    <span class="quiz-category">Personality</span>
+                    <h1>What's Your Dominant Personality Type?</h1>
+                    <p class="quiz-description">
+                        Everyone has a unique personality that influences how they think, feel, and interact with others. 
+                        This quiz will reveal whether you're primarily a <strong>Leader</strong>, <strong>Creative</strong>, 
+                        <strong>Analyst</strong>, or <strong>Diplomat</strong>.
+                    </p>
+                    <div class="quiz-info">
+                        <span>🎯 10 Questions</span>
+                        <span>⏱️ 3 Minutes</span>
+                        <span>👥 458,291 taken</span>
+                    </div>
+                </div>
+                <button class="start-quiz-btn" onclick="startQuiz()">
+                    Start Quiz
+                    <span>→</span>
+                </button>
+            </div>
+
+            <!-- Ad Before Quiz -->
+            <div class="ad-container" id="ad-intro">
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-3212022468120924"
+                     data-ad-slot="9057164066"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+                <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+            </div>
+
+            <!-- Quiz Questions -->
+            <div class="quiz-container" id="quiz-container" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="question-counter">
+                    Question <span id="current-q">1</span> of <span id="total-q">10</span>
+                </div>
+
+                <div class="question-card" id="question-card">
+                    <h2 id="question-text"></h2>
+                    <div class="options-list" id="options-list"></div>
+                </div>
+            </div>
+
+            <!-- Ad Between Questions (shown at Q5) -->
+            <div class="ad-container ad-midquiz" id="ad-mid" style="display: none;">
+                <p class="ad-label">Continue after this brief message</p>
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-3212022468120924"
+                     data-ad-slot="9057164066"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+                <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                <button class="continue-btn" onclick="continueQuiz()">Continue Quiz →</button>
+            </div>
+
+            <!-- Quiz Results -->
+            <div class="quiz-results" id="quiz-results" style="display: none;">
+                <div class="result-card" id="result-card">
+                    <div class="result-emoji" id="result-emoji"></div>
+                    <h2 id="result-title"></h2>
+                    <p class="result-subtitle" id="result-subtitle"></p>
+                    <div class="result-description" id="result-description"></div>
+                    
+                    <div class="result-traits">
+                        <h3>Your Key Traits:</h3>
+                        <div class="traits-list" id="traits-list"></div>
+                    </div>
+
+                    <div class="result-share">
+                        <h3>Share Your Result!</h3>
+                        <div class="share-buttons">
+                            <a href="#" class="share-btn whatsapp" id="share-whatsapp">
+                                📱 WhatsApp
+                            </a>
+                            <a href="#" class="share-btn facebook" id="share-facebook">
+                                📘 Facebook
+                            </a>
+                            <a href="#" class="share-btn twitter" id="share-twitter">
+                                🐦 Twitter
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="result-actions">
+                        <a href="/" class="action-btn secondary">Take Another Quiz</a>
+                        <button class="action-btn primary" onclick="retakeQuiz()">Retake This Quiz</button>
+                    </div>
+                </div>
+
+                <!-- Ad After Results -->
+                <div class="ad-container">
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-3212022468120924"
+                         data-ad-slot="9057164066"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                </div>
+
+                <!-- Related Quizzes -->
+                <div class="related-quizzes">
+                    <h3>You Might Also Like</h3>
+                    <div class="related-grid">
+                        <a href="love-language-quiz.html" class="related-card">
+                            <span class="related-emoji">💕</span>
+                            <span>Love Language Quiz</span>
+                        </a>
+                        <a href="career-quiz.html" class="related-card">
+                            <span class="related-emoji">💼</span>
+                            <span>Career Path Quiz</span>
+                        </a>
+                        <a href="friendship-quiz.html" class="related-card">
+                            <span class="related-emoji">👯</span>
+                            <span>Friendship Type Quiz</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2024 QuizVibes. For entertainment purposes only.</p>
+                <div class="footer-links">
+                    <a href="privacy.html">Privacy</a>
+                    <a href="terms.html">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const questions = [
+            {
+                question: "When faced with a big decision, you usually...",
+                options: [
+                    { text: "Take charge and decide quickly", type: "leader" },
+                    { text: "Think about creative solutions", type: "creative" },
+                    { text: "Analyze all the facts carefully", type: "analyst" },
+                    { text: "Consider how it affects others", type: "diplomat" }
+                ]
+            },
+            {
+                question: "At a party, you're most likely to...",
+                options: [
+                    { text: "Be the center of attention", type: "leader" },
+                    { text: "Start interesting conversations", type: "creative" },
+                    { text: "Observe people from the side", type: "analyst" },
+                    { text: "Make sure everyone feels included", type: "diplomat" }
+                ]
+            },
+            {
+                question: "Your friends would describe you as...",
+                options: [
+                    { text: "Confident and decisive", type: "leader" },
+                    { text: "Imaginative and unique", type: "creative" },
+                    { text: "Logical and thoughtful", type: "analyst" },
+                    { text: "Caring and supportive", type: "diplomat" }
+                ]
+            },
+            {
+                question: "When working on a group project, you prefer to...",
+                options: [
+                    { text: "Lead the team and delegate tasks", type: "leader" },
+                    { text: "Come up with innovative ideas", type: "creative" },
+                    { text: "Research and organize information", type: "analyst" },
+                    { text: "Keep the team motivated and united", type: "diplomat" }
+                ]
+            },
+            {
+                question: "Your ideal weekend involves...",
+                options: [
+                    { text: "Organizing activities for friends", type: "leader" },
+                    { text: "Exploring something new and exciting", type: "creative" },
+                    { text: "Reading or learning something new", type: "analyst" },
+                    { text: "Quality time with close friends/family", type: "diplomat" }
+                ]
+            },
+            {
+                question: "When someone disagrees with you, you...",
+                options: [
+                    { text: "Stand firm on your position", type: "leader" },
+                    { text: "Try to see their unique perspective", type: "creative" },
+                    { text: "Present logical arguments", type: "analyst" },
+                    { text: "Look for common ground", type: "diplomat" }
+                ]
+            },
+            {
+                question: "Your biggest strength is your ability to...",
+                options: [
+                    { text: "Inspire and motivate others", type: "leader" },
+                    { text: "Think outside the box", type: "creative" },
+                    { text: "Solve complex problems", type: "analyst" },
+                    { text: "Understand people's feelings", type: "diplomat" }
+                ]
+            },
+            {
+                question: "In a stressful situation, you tend to...",
+                options: [
+                    { text: "Take control and find solutions", type: "leader" },
+                    { text: "Look for unconventional ways out", type: "creative" },
+                    { text: "Stay calm and think rationally", type: "analyst" },
+                    { text: "Support others who are struggling", type: "diplomat" }
+                ]
+            },
+            {
+                question: "Your dream job would involve...",
+                options: [
+                    { text: "Leading a team or organization", type: "leader" },
+                    { text: "Creating something original", type: "creative" },
+                    { text: "Solving challenging puzzles", type: "analyst" },
+                    { text: "Helping people directly", type: "diplomat" }
+                ]
+            },
+            {
+                question: "What matters most to you in life?",
+                options: [
+                    { text: "Achievement and success", type: "leader" },
+                    { text: "Freedom and self-expression", type: "creative" },
+                    { text: "Knowledge and understanding", type: "analyst" },
+                    { text: "Harmony and meaningful relationships", type: "diplomat" }
+                ]
+            }
+        ];
+
+        const results = {
+            leader: {
+                emoji: "👑",
+                title: "The Leader",
+                subtitle: "You're a natural-born leader with unstoppable confidence!",
+                description: "You have a commanding presence that draws people to you. When challenges arise, you don't wait for others – you take charge and make things happen. Your decisiveness and vision inspire those around you to achieve more than they thought possible.",
+                traits: ["Confident", "Decisive", "Ambitious", "Charismatic", "Goal-oriented"]
+            },
+            creative: {
+                emoji: "🎨",
+                title: "The Creative",
+                subtitle: "You're an innovative visionary who sees the world differently!",
+                description: "Your mind is a playground of ideas and possibilities. While others see problems, you see opportunities for something new and exciting. Your unique perspective and imagination make you an invaluable source of innovation and inspiration.",
+                traits: ["Imaginative", "Original", "Curious", "Artistic", "Open-minded"]
+            },
+            analyst: {
+                emoji: "🔬",
+                title: "The Analyst",
+                subtitle: "You're a logical mastermind with incredible problem-solving skills!",
+                description: "Your sharp mind cuts through confusion like a laser. You have an amazing ability to see patterns, analyze data, and find solutions that others miss. People rely on your thoughtful insights and rational approach to navigate complex situations.",
+                traits: ["Logical", "Objective", "Detail-oriented", "Strategic", "Thoughtful"]
+            },
+            diplomat: {
+                emoji: "🕊️",
+                title: "The Diplomat",
+                subtitle: "You're an empathetic peacemaker who brings people together!",
+                description: "Your superpower is understanding people. You have an incredible ability to sense what others need and create harmony in any situation. Your warmth and compassion make you the glue that holds relationships and teams together.",
+                traits: ["Empathetic", "Supportive", "Patient", "Harmonious", "Intuitive"]
+            }
+        };
+
+        let currentQuestion = 0;
+        let scores = { leader: 0, creative: 0, analyst: 0, diplomat: 0 };
+        let showingMidAd = false;
+
+        function startQuiz() {
+            document.getElementById('quiz-intro').style.display = 'none';
+            document.getElementById('ad-intro').style.display = 'none';
+            document.getElementById('quiz-container').style.display = 'block';
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('question-text').textContent = q.question;
+            document.getElementById('current-q').textContent = currentQuestion + 1;
+            document.getElementById('total-q').textContent = questions.length;
+            
+            const progress = ((currentQuestion) / questions.length) * 100;
+            document.getElementById('progress-fill').style.width = progress + '%';
+            
+            const optionsList = document.getElementById('options-list');
+            optionsList.innerHTML = '';
+            
+            q.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = option.text;
+                btn.onclick = () => selectOption(option.type);
+                optionsList.appendChild(btn);
+            });
+        }
+
+        function selectOption(type) {
+            scores[type]++;
+            currentQuestion++;
+            
+            // Show mid-quiz ad after question 5
+            if (currentQuestion === 5 && !showingMidAd) {
+                showingMidAd = true;
+                document.getElementById('quiz-container').style.display = 'none';
+                document.getElementById('ad-mid').style.display = 'block';
+                return;
+            }
+            
+            if (currentQuestion < questions.length) {
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function continueQuiz() {
+            document.getElementById('ad-mid').style.display = 'none';
+            document.getElementById('quiz-container').style.display = 'block';
+            showQuestion();
+        }
+
+        function showResults() {
+            document.getElementById('quiz-container').style.display = 'none';
+            document.getElementById('quiz-results').style.display = 'block';
+            
+            // Find dominant personality
+            const dominant = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+            const result = results[dominant];
+            
+            document.getElementById('result-emoji').textContent = result.emoji;
+            document.getElementById('result-title').textContent = result.title;
+            document.getElementById('result-subtitle').textContent = result.subtitle;
+            document.getElementById('result-description').textContent = result.description;
+            
+            const traitsList = document.getElementById('traits-list');
+            traitsList.innerHTML = result.traits.map(t => `<span class="trait-tag">${t}</span>`).join('');
+            
+            // Set share links
+            const shareText = `I got "${result.title}" on the personality quiz! ${result.subtitle}`;
+            const shareUrl = window.location.href;
+            
+            document.getElementById('share-whatsapp').href = 
+                `https://wa.me/?text=${encodeURIComponent(shareText + ' ' + shareUrl)}`;
+            document.getElementById('share-facebook').href = 
+                `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}&quote=${encodeURIComponent(shareText)}`;
+            document.getElementById('share-twitter').href = 
+                `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
+        }
+
+        function retakeQuiz() {
+            currentQuestion = 0;
+            scores = { leader: 0, creative: 0, analyst: 0, diplomat: 0 };
+            showingMidAd = false;
+            document.getElementById('quiz-results').style.display = 'none';
+            document.getElementById('quiz-intro').style.display = 'block';
+            document.getElementById('ad-intro').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
+
