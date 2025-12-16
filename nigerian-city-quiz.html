@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Which Nigerian city matches your vibe? Find out if you're Lagos, Abuja, Port Harcourt, or somewhere else!">
+    <meta name="keywords" content="Nigerian city quiz, Lagos quiz, Abuja quiz, which city am I, Nigeria personality quiz">
+    
+    <meta property="og:title" content="Which Nigerian City Matches Your Vibe? | QuizVibes">
+    <meta property="og:description" content="Lagos, Abuja, Port Harcourt, or somewhere else? Find out!">
+    
+    <title>Which Nigerian City Matches Your Vibe? | QuizVibes</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3212022468120924"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="/" class="logo">
+                <span class="logo-icon">🧠</span>
+                <span class="logo-text">QuizVibes</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="quiz-page">
+        <div class="container">
+            <div class="quiz-intro" id="quiz-intro">
+                <div class="quiz-header">
+                    <span class="quiz-category">Nigeria</span>
+                    <h1>Which Nigerian City Matches Your Vibe?</h1>
+                    <p class="quiz-description">
+                        Every Nigerian city has its own unique energy and personality. Are you the fast-paced 
+                        <strong>Lagos</strong> hustler, the organized <strong>Abuja</strong> type, the oil-money 
+                        <strong>Port Harcourt</strong> vibe, or the cultural <strong>Ibadan</strong> soul?
+                    </p>
+                    <div class="quiz-info">
+                        <span>🎯 10 Questions</span>
+                        <span>⏱️ 2 Minutes</span>
+                        <span>👥 287,156 taken</span>
+                    </div>
+                </div>
+                <button class="start-quiz-btn" onclick="startQuiz()">
+                    Start Quiz
+                    <span>→</span>
+                </button>
+            </div>
+
+            <div class="ad-container" id="ad-intro">
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-3212022468120924"
+                     data-ad-slot="9057164066"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+                <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+            </div>
+
+            <div class="quiz-container" id="quiz-container" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="question-counter">
+                    Question <span id="current-q">1</span> of <span id="total-q">10</span>
+                </div>
+                <div class="question-card" id="question-card">
+                    <h2 id="question-text"></h2>
+                    <div class="options-list" id="options-list"></div>
+                </div>
+            </div>
+
+            <div class="ad-container ad-midquiz" id="ad-mid" style="display: none;">
+                <p class="ad-label">Continue after this brief message</p>
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-3212022468120924"
+                     data-ad-slot="9057164066"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+                <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                <button class="continue-btn" onclick="continueQuiz()">Continue Quiz →</button>
+            </div>
+
+            <div class="quiz-results" id="quiz-results" style="display: none;">
+                <div class="result-card" id="result-card">
+                    <div class="result-emoji" id="result-emoji"></div>
+                    <h2 id="result-title"></h2>
+                    <p class="result-subtitle" id="result-subtitle"></p>
+                    <div class="result-description" id="result-description"></div>
+                    
+                    <div class="result-traits">
+                        <h3>Your City Vibes:</h3>
+                        <div class="traits-list" id="traits-list"></div>
+                    </div>
+
+                    <div class="result-share">
+                        <h3>Share Your Result!</h3>
+                        <div class="share-buttons">
+                            <a href="#" class="share-btn whatsapp" id="share-whatsapp">📱 WhatsApp</a>
+                            <a href="#" class="share-btn facebook" id="share-facebook">📘 Facebook</a>
+                            <a href="#" class="share-btn twitter" id="share-twitter">🐦 Twitter</a>
+                        </div>
+                    </div>
+
+                    <div class="result-actions">
+                        <a href="/" class="action-btn secondary">Take Another Quiz</a>
+                        <button class="action-btn primary" onclick="retakeQuiz()">Retake This Quiz</button>
+                    </div>
+                </div>
+
+                <div class="ad-container">
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-3212022468120924"
+                         data-ad-slot="9057164066"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                </div>
+
+                <div class="related-quizzes">
+                    <h3>You Might Also Like</h3>
+                    <div class="related-grid">
+                        <a href="personality-quiz.html" class="related-card">
+                            <span class="related-emoji">🧠</span>
+                            <span>Personality Type Quiz</span>
+                        </a>
+                        <a href="career-quiz.html" class="related-card">
+                            <span class="related-emoji">💼</span>
+                            <span>Career Path Quiz</span>
+                        </a>
+                        <a href="spending-quiz.html" class="related-card">
+                            <span class="related-emoji">💰</span>
+                            <span>Money Personality Quiz</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2024 QuizVibes. For entertainment purposes only.</p>
+                <div class="footer-links">
+                    <a href="privacy.html">Privacy</a>
+                    <a href="terms.html">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const questions = [
+            {
+                question: "What's your ideal weekend like?",
+                options: [
+                    { text: "Hitting the beach, parties, and networking events", type: "lagos" },
+                    { text: "Relaxing at a nice restaurant, maybe a movie", type: "abuja" },
+                    { text: "Hanging with friends, good food, and music", type: "ph" },
+                    { text: "Visiting family, traditional events, cultural activities", type: "ibadan" }
+                ]
+            },
+            {
+                question: "How do you handle traffic?",
+                options: [
+                    { text: "It's life! I use the time to make calls and plan", type: "lagos" },
+                    { text: "I hate it - I plan my movements to avoid rush hour", type: "abuja" },
+                    { text: "I blast music and vibe until it clears", type: "ph" },
+                    { text: "What traffic? I rarely experience it", type: "ibadan" }
+                ]
+            },
+            {
+                question: "Your fashion sense is best described as...",
+                options: [
+                    { text: "Trendy, always on point, name brands", type: "lagos" },
+                    { text: "Clean, professional, sophisticated", type: "abuja" },
+                    { text: "Stylish but comfortable, flashy accessories", type: "ph" },
+                    { text: "Simple, practical, occasional traditional wear", type: "ibadan" }
+                ]
+            },
+            {
+                question: "What motivates you most in life?",
+                options: [
+                    { text: "Success, money, and recognition", type: "lagos" },
+                    { text: "Stability, power, and influence", type: "abuja" },
+                    { text: "Living well and enjoying life to the fullest", type: "ph" },
+                    { text: "Family, tradition, and community", type: "ibadan" }
+                ]
+            },
+            {
+                question: "Your favorite type of food outing is...",
+                options: [
+                    { text: "Trendy restaurants, rooftop bars, continental food", type: "lagos" },
+                    { text: "Fine dining, exclusive spots, wine and cheese", type: "abuja" },
+                    { text: "Local joints with killer pepper soup and seafood", type: "ph" },
+                    { text: "Mama put, amala spots, authentic local food", type: "ibadan" }
+                ]
+            },
+            {
+                question: "How do you approach business/work?",
+                options: [
+                    { text: "Hustle hard, multiple streams of income", type: "lagos" },
+                    { text: "Strategic, connections matter, play the long game", type: "abuja" },
+                    { text: "Work hard, play harder, enjoy the fruits", type: "ph" },
+                    { text: "Steady and consistent, no need to rush", type: "ibadan" }
+                ]
+            },
+            {
+                question: "Your ideal home would be...",
+                options: [
+                    { text: "A modern apartment on the island", type: "lagos" },
+                    { text: "A detached house in a quiet, secure estate", type: "abuja" },
+                    { text: "A nice bungalow with space for parties", type: "ph" },
+                    { text: "A family compound with lots of land", type: "ibadan" }
+                ]
+            },
+            {
+                question: "What music gets you hyped?",
+                options: [
+                    { text: "The latest Afrobeats hits, anything trending", type: "lagos" },
+                    { text: "Smooth R&B, jazz, or highlife", type: "abuja" },
+                    { text: "Heavy bass, hip-hop, street music", type: "ph" },
+                    { text: "Fuji, juju, or old-school Naija classics", type: "ibadan" }
+                ]
+            },
+            {
+                question: "How would friends describe you?",
+                options: [
+                    { text: "Ambitious, always busy, a go-getter", type: "lagos" },
+                    { text: "Sophisticated, connected, knows people", type: "abuja" },
+                    { text: "Fun, generous, life of the party", type: "ph" },
+                    { text: "Grounded, reliable, values tradition", type: "ibadan" }
+                ]
+            },
+            {
+                question: "Your dream vacation destination is...",
+                options: [
+                    { text: "Dubai or Miami - luxury and lifestyle", type: "lagos" },
+                    { text: "Paris or London - culture and class", type: "abuja" },
+                    { text: "Seychelles or Maldives - chill and lavish", type: "ph" },
+                    { text: "A Nigerian village or cultural festival", type: "ibadan" }
+                ]
+            }
+        ];
+
+        const results = {
+            lagos: {
+                emoji: "🌴",
+                title: "You Are LAGOS!",
+                subtitle: "The city that never sleeps - just like you!",
+                description: "You've got that Lagos spirit! You're ambitious, fast-paced, and always chasing the next big opportunity. You thrive in chaos, know how to hustle, and your energy is absolutely UNMATCHED. You work hard, play hard, and don't let anyone tell you that your dreams are too big. Eko for show!",
+                traits: ["Hustler mentality", "Trendsetter", "Networker", "Ambitious", "Never sleeps"]
+            },
+            abuja: {
+                emoji: "🏛️",
+                title: "You Are ABUJA!",
+                subtitle: "Organized, sophisticated, and powerful!",
+                description: "You've got that Abuja energy - calm, collected, and powerful. You value order, appreciate the finer things in life, and know that success is about strategy, not just hustle. You're well-connected, sophisticated, and people naturally respect your presence. Power moves only!",
+                traits: ["Strategic thinker", "Sophisticated", "Well-connected", "Organized", "Influential"]
+            },
+            ph: {
+                emoji: "🛢️",
+                title: "You Are PORT HARCOURT!",
+                subtitle: "Living large and loving life!",
+                description: "You've got that PH vibe! You know how to work hard and enjoy the fruits of your labor even harder. You're generous with friends, love good music, great food, and never shy away from a good time. Life is meant to be lived well, and you understand that perfectly. No dulling!",
+                traits: ["Life of the party", "Generous spirit", "Loves good food", "Laid back", "Lives well"]
+            },
+            ibadan: {
+                emoji: "🏔️",
+                title: "You Are IBADAN!",
+                subtitle: "Rooted in culture and wisdom!",
+                description: "You've got that Ibadan soul - grounded, wise, and connected to your roots. You value family, respect tradition, and know that not everything needs to be a rush. You're content with simple pleasures and understand that true wealth includes peace of mind and community. Ancient city, timeless wisdom!",
+                traits: ["Family-oriented", "Culturally rooted", "Wise", "Humble", "Community-minded"]
+            }
+        };
+
+        let currentQuestion = 0;
+        let scores = { lagos: 0, abuja: 0, ph: 0, ibadan: 0 };
+        let showingMidAd = false;
+
+        function startQuiz() {
+            document.getElementById('quiz-intro').style.display = 'none';
+            document.getElementById('ad-intro').style.display = 'none';
+            document.getElementById('quiz-container').style.display = 'block';
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('question-text').textContent = q.question;
+            document.getElementById('current-q').textContent = currentQuestion + 1;
+            document.getElementById('total-q').textContent = questions.length;
+            
+            const progress = ((currentQuestion) / questions.length) * 100;
+            document.getElementById('progress-fill').style.width = progress + '%';
+            
+            const optionsList = document.getElementById('options-list');
+            optionsList.innerHTML = '';
+            
+            q.options.forEach((option) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = option.text;
+                btn.onclick = () => selectOption(option.type);
+                optionsList.appendChild(btn);
+            });
+        }
+
+        function selectOption(type) {
+            scores[type]++;
+            currentQuestion++;
+            
+            if (currentQuestion === 5 && !showingMidAd) {
+                showingMidAd = true;
+                document.getElementById('quiz-container').style.display = 'none';
+                document.getElementById('ad-mid').style.display = 'block';
+                return;
+            }
+            
+            if (currentQuestion < questions.length) {
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function continueQuiz() {
+            document.getElementById('ad-mid').style.display = 'none';
+            document.getElementById('quiz-container').style.display = 'block';
+            showQuestion();
+        }
+
+        function showResults() {
+            document.getElementById('quiz-container').style.display = 'none';
+            document.getElementById('quiz-results').style.display = 'block';
+            
+            const dominant = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+            const result = results[dominant];
+            
+            document.getElementById('result-emoji').textContent = result.emoji;
+            document.getElementById('result-title').textContent = result.title;
+            document.getElementById('result-subtitle').textContent = result.subtitle;
+            document.getElementById('result-description').textContent = result.description;
+            
+            const traitsList = document.getElementById('traits-list');
+            traitsList.innerHTML = result.traits.map(t => `<span class="trait-tag">${t}</span>`).join('');
+            
+            const shareText = `I got "${result.title}" on the Nigerian City Quiz! ${result.subtitle}`;
+            const shareUrl = window.location.href;
+            
+            document.getElementById('share-whatsapp').href = `https://wa.me/?text=${encodeURIComponent(shareText + ' ' + shareUrl)}`;
+            document.getElementById('share-facebook').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
+            document.getElementById('share-twitter').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
+        }
+
+        function retakeQuiz() {
+            currentQuestion = 0;
+            scores = { lagos: 0, abuja: 0, ph: 0, ibadan: 0 };
+            showingMidAd = false;
+            document.getElementById('quiz-results').style.display = 'none';
+            document.getElementById('quiz-intro').style.display = 'block';
+            document.getElementById('ad-intro').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
+

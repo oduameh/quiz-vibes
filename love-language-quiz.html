@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover your love language! Find out if you express love through Words, Touch, Gifts, Acts of Service, or Quality Time.">
+    <meta name="keywords" content="love language quiz, relationship quiz, how do I show love, 5 love languages test">
+    
+    <meta property="og:title" content="What's Your Love Language? | QuizVibes">
+    <meta property="og:description" content="Find out how you give and receive love. Take this 4-minute quiz!">
+    
+    <title>What's Your Love Language? | QuizVibes</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3212022468120924"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="/" class="logo">
+                <span class="logo-icon">🧠</span>
+                <span class="logo-text">QuizVibes</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="quiz-page">
+        <div class="container">
+            <div class="quiz-intro" id="quiz-intro">
+                <div class="quiz-header">
+                    <span class="quiz-category">Relationships</span>
+                    <h1>What's Your Love Language?</h1>
+                    <p class="quiz-description">
+                        We all express and receive love differently. Discover whether your primary love language is 
+                        <strong>Words of Affirmation</strong>, <strong>Physical Touch</strong>, <strong>Receiving Gifts</strong>, 
+                        <strong>Acts of Service</strong>, or <strong>Quality Time</strong>.
+                    </p>
+                    <div class="quiz-info">
+                        <span>🎯 10 Questions</span>
+                        <span>⏱️ 4 Minutes</span>
+                        <span>👥 312,458 taken</span>
+                    </div>
+                </div>
+                <button class="start-quiz-btn" onclick="startQuiz()">
+                    Start Quiz
+                    <span>→</span>
+                </button>
+            </div>
+
+            <div class="ad-container" id="ad-intro">
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-3212022468120924"
+                     data-ad-slot="9057164066"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+                <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+            </div>
+
+            <div class="quiz-container" id="quiz-container" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="question-counter">
+                    Question <span id="current-q">1</span> of <span id="total-q">10</span>
+                </div>
+                <div class="question-card" id="question-card">
+                    <h2 id="question-text"></h2>
+                    <div class="options-list" id="options-list"></div>
+                </div>
+            </div>
+
+            <div class="ad-container ad-midquiz" id="ad-mid" style="display: none;">
+                <p class="ad-label">Continue after this brief message</p>
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-3212022468120924"
+                     data-ad-slot="9057164066"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+                <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                <button class="continue-btn" onclick="continueQuiz()">Continue Quiz →</button>
+            </div>
+
+            <div class="quiz-results" id="quiz-results" style="display: none;">
+                <div class="result-card" id="result-card">
+                    <div class="result-emoji" id="result-emoji"></div>
+                    <h2 id="result-title"></h2>
+                    <p class="result-subtitle" id="result-subtitle"></p>
+                    <div class="result-description" id="result-description"></div>
+                    
+                    <div class="result-traits">
+                        <h3>What This Means For You:</h3>
+                        <div class="traits-list" id="traits-list"></div>
+                    </div>
+
+                    <div class="result-share">
+                        <h3>Share Your Result!</h3>
+                        <div class="share-buttons">
+                            <a href="#" class="share-btn whatsapp" id="share-whatsapp">📱 WhatsApp</a>
+                            <a href="#" class="share-btn facebook" id="share-facebook">📘 Facebook</a>
+                            <a href="#" class="share-btn twitter" id="share-twitter">🐦 Twitter</a>
+                        </div>
+                    </div>
+
+                    <div class="result-actions">
+                        <a href="/" class="action-btn secondary">Take Another Quiz</a>
+                        <button class="action-btn primary" onclick="retakeQuiz()">Retake This Quiz</button>
+                    </div>
+                </div>
+
+                <div class="ad-container">
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-3212022468120924"
+                         data-ad-slot="9057164066"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                </div>
+
+                <div class="related-quizzes">
+                    <h3>You Might Also Like</h3>
+                    <div class="related-grid">
+                        <a href="personality-quiz.html" class="related-card">
+                            <span class="related-emoji">🧠</span>
+                            <span>Personality Type Quiz</span>
+                        </a>
+                        <a href="friendship-quiz.html" class="related-card">
+                            <span class="related-emoji">👯</span>
+                            <span>Friendship Type Quiz</span>
+                        </a>
+                        <a href="nigerian-city-quiz.html" class="related-card">
+                            <span class="related-emoji">🇳🇬</span>
+                            <span>Nigerian City Quiz</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2024 QuizVibes. For entertainment purposes only.</p>
+                <div class="footer-links">
+                    <a href="privacy.html">Privacy</a>
+                    <a href="terms.html">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const questions = [
+            {
+                question: "What makes you feel most loved by your partner?",
+                options: [
+                    { text: "When they tell me how much I mean to them", type: "words" },
+                    { text: "When they hold my hand or give me a hug", type: "touch" },
+                    { text: "When they surprise me with thoughtful gifts", type: "gifts" },
+                    { text: "When they help me with tasks without asking", type: "service" },
+                    { text: "When they give me their undivided attention", type: "time" }
+                ]
+            },
+            {
+                question: "On your birthday, you'd most appreciate...",
+                options: [
+                    { text: "A heartfelt card with loving words", type: "words" },
+                    { text: "Lots of hugs and physical affection", type: "touch" },
+                    { text: "A well-thought-out present", type: "gifts" },
+                    { text: "Someone taking care of all your responsibilities", type: "service" },
+                    { text: "A full day spent together doing fun things", type: "time" }
+                ]
+            },
+            {
+                question: "You feel most disconnected when your partner...",
+                options: [
+                    { text: "Rarely compliments or encourages me", type: "words" },
+                    { text: "Doesn't show physical affection", type: "touch" },
+                    { text: "Forgets special occasions", type: "gifts" },
+                    { text: "Doesn't help around the house", type: "service" },
+                    { text: "Is always too busy for me", type: "time" }
+                ]
+            },
+            {
+                question: "After a hard day, what would comfort you most?",
+                options: [
+                    { text: "Hearing 'I'm proud of you' or 'You did great'", type: "words" },
+                    { text: "A long, warm embrace", type: "touch" },
+                    { text: "Coming home to my favorite treat or surprise", type: "gifts" },
+                    { text: "Having dinner ready when I get home", type: "service" },
+                    { text: "Someone sitting with me and just listening", type: "time" }
+                ]
+            },
+            {
+                question: "How do you typically show love to others?",
+                options: [
+                    { text: "I tell them how much they mean to me", type: "words" },
+                    { text: "I'm very physically affectionate", type: "touch" },
+                    { text: "I love giving thoughtful gifts", type: "gifts" },
+                    { text: "I do things to make their life easier", type: "service" },
+                    { text: "I make sure to spend quality time with them", type: "time" }
+                ]
+            },
+            {
+                question: "In a relationship, what hurts you the most?",
+                options: [
+                    { text: "Harsh or critical words", type: "words" },
+                    { text: "Lack of physical connection", type: "touch" },
+                    { text: "Forgetting important dates or not giving gifts", type: "gifts" },
+                    { text: "Laziness or not helping out", type: "service" },
+                    { text: "Being ignored or not prioritized", type: "time" }
+                ]
+            },
+            {
+                question: "What's your ideal date night?",
+                options: [
+                    { text: "Deep conversation over dinner", type: "words" },
+                    { text: "Cuddling while watching a movie", type: "touch" },
+                    { text: "Exchanging meaningful gifts", type: "gifts" },
+                    { text: "Having everything planned for me", type: "service" },
+                    { text: "Any activity where we're fully present together", type: "time" }
+                ]
+            },
+            {
+                question: "What would make you feel truly appreciated?",
+                options: [
+                    { text: "A sincere 'thank you' or 'I appreciate you'", type: "words" },
+                    { text: "A spontaneous kiss or back rub", type: "touch" },
+                    { text: "A surprise gift 'just because'", type: "gifts" },
+                    { text: "Coming home to a clean house", type: "service" },
+                    { text: "Phones away, full attention on me", type: "time" }
+                ]
+            },
+            {
+                question: "How do you prefer to celebrate achievements?",
+                options: [
+                    { text: "With praise and recognition", type: "words" },
+                    { text: "With hugs and high-fives", type: "touch" },
+                    { text: "With a celebratory gift", type: "gifts" },
+                    { text: "By having someone else handle my chores", type: "service" },
+                    { text: "By spending special time together", type: "time" }
+                ]
+            },
+            {
+                question: "What makes a house feel like home to you?",
+                options: [
+                    { text: "Hearing loving words and positive communication", type: "words" },
+                    { text: "Physical warmth and affection", type: "touch" },
+                    { text: "Meaningful items and memories", type: "gifts" },
+                    { text: "A well-maintained, cared-for space", type: "service" },
+                    { text: "Spending quality time together there", type: "time" }
+                ]
+            }
+        ];
+
+        const results = {
+            words: {
+                emoji: "💬",
+                title: "Words of Affirmation",
+                subtitle: "You feel most loved through meaningful words and verbal appreciation!",
+                description: "For you, actions may speak loud, but words speak louder. You thrive on verbal acknowledgment - compliments, expressions of appreciation, and hearing 'I love you' never gets old. A thoughtful text, heartfelt letter, or sincere compliment can make your entire day.",
+                traits: ["Loves compliments", "Values verbal appreciation", "Needs encouragement", "Remembers kind words", "Expresses love verbally"]
+            },
+            touch: {
+                emoji: "🤗",
+                title: "Physical Touch",
+                subtitle: "You feel most loved through physical affection and closeness!",
+                description: "Physical presence and touch are essential for you to feel connected. A hug, holding hands, a pat on the back, or sitting close together makes you feel secure and loved. Physical touch is your emotional currency - without it, you can feel distant even in a room full of people.",
+                traits: ["Needs physical closeness", "Loves hugs & cuddles", "Touch communicates love", "Feels secure with contact", "Affectionate by nature"]
+            },
+            gifts: {
+                emoji: "🎁",
+                title: "Receiving Gifts",
+                subtitle: "You feel most loved through thoughtful gifts and tokens of affection!",
+                description: "It's not about materialism - it's about the thought behind the gift. You cherish the effort, intentionality, and love that went into choosing something for you. A small, meaningful gift can mean more than any grand gesture because it shows someone was thinking of you.",
+                traits: ["Values thoughtfulness", "Treasures mementos", "Notices effort in gifts", "Loves surprises", "Gift-giving comes naturally"]
+            },
+            service: {
+                emoji: "🛠️",
+                title: "Acts of Service",
+                subtitle: "You feel most loved when someone helps you or does things for you!",
+                description: "Actions speak louder than words for you. When someone goes out of their way to make your life easier - doing chores, running errands, or taking something off your plate - you feel deeply loved. 'Let me help you with that' are magic words to your ears.",
+                traits: ["Appreciates help", "Values actions over words", "Loves when burdens are shared", "Shows love through doing", "Notices helpful gestures"]
+            },
+            time: {
+                emoji: "⏰",
+                title: "Quality Time",
+                subtitle: "You feel most loved through focused, uninterrupted togetherness!",
+                description: "Nothing says 'I love you' like undivided attention. You feel most connected when someone gives you their full presence - no phones, no distractions. Whether it's a deep conversation or just sitting together in silence, it's the togetherness that fills your love tank.",
+                traits: ["Values undivided attention", "Loves meaningful conversations", "Needs presence over presents", "Feels loved through togetherness", "Prioritizes shared experiences"]
+            }
+        };
+
+        let currentQuestion = 0;
+        let scores = { words: 0, touch: 0, gifts: 0, service: 0, time: 0 };
+        let showingMidAd = false;
+
+        function startQuiz() {
+            document.getElementById('quiz-intro').style.display = 'none';
+            document.getElementById('ad-intro').style.display = 'none';
+            document.getElementById('quiz-container').style.display = 'block';
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('question-text').textContent = q.question;
+            document.getElementById('current-q').textContent = currentQuestion + 1;
+            document.getElementById('total-q').textContent = questions.length;
+            
+            const progress = ((currentQuestion) / questions.length) * 100;
+            document.getElementById('progress-fill').style.width = progress + '%';
+            
+            const optionsList = document.getElementById('options-list');
+            optionsList.innerHTML = '';
+            
+            q.options.forEach((option) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = option.text;
+                btn.onclick = () => selectOption(option.type);
+                optionsList.appendChild(btn);
+            });
+        }
+
+        function selectOption(type) {
+            scores[type]++;
+            currentQuestion++;
+            
+            if (currentQuestion === 5 && !showingMidAd) {
+                showingMidAd = true;
+                document.getElementById('quiz-container').style.display = 'none';
+                document.getElementById('ad-mid').style.display = 'block';
+                return;
+            }
+            
+            if (currentQuestion < questions.length) {
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function continueQuiz() {
+            document.getElementById('ad-mid').style.display = 'none';
+            document.getElementById('quiz-container').style.display = 'block';
+            showQuestion();
+        }
+
+        function showResults() {
+            document.getElementById('quiz-container').style.display = 'none';
+            document.getElementById('quiz-results').style.display = 'block';
+            
+            const dominant = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+            const result = results[dominant];
+            
+            document.getElementById('result-emoji').textContent = result.emoji;
+            document.getElementById('result-title').textContent = result.title;
+            document.getElementById('result-subtitle').textContent = result.subtitle;
+            document.getElementById('result-description').textContent = result.description;
+            
+            const traitsList = document.getElementById('traits-list');
+            traitsList.innerHTML = result.traits.map(t => `<span class="trait-tag">${t}</span>`).join('');
+            
+            const shareText = `My love language is "${result.title}"! ${result.subtitle}`;
+            const shareUrl = window.location.href;
+            
+            document.getElementById('share-whatsapp').href = `https://wa.me/?text=${encodeURIComponent(shareText + ' ' + shareUrl)}`;
+            document.getElementById('share-facebook').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
+            document.getElementById('share-twitter').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
+        }
+
+        function retakeQuiz() {
+            currentQuestion = 0;
+            scores = { words: 0, touch: 0, gifts: 0, service: 0, time: 0 };
+            showingMidAd = false;
+            document.getElementById('quiz-results').style.display = 'none';
+            document.getElementById('quiz-intro').style.display = 'block';
+            document.getElementById('ad-intro').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
+

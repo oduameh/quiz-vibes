@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="What's your money personality? Find out if you're a saver, spender, or somewhere in between!">
+    <meta name="keywords" content="money personality quiz, spending quiz, saver or spender, financial personality">
+    
+    <meta property="og:title" content="What's Your Money Personality? | QuizVibes">
+    <meta property="og:description" content="Saver, spender, or somewhere in between? Find out!">
+    
+    <title>What's Your Money Personality? | QuizVibes</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3212022468120924"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="/" class="logo">
+                <span class="logo-icon">🧠</span>
+                <span class="logo-text">QuizVibes</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="quiz-page">
+        <div class="container">
+            <div class="quiz-intro" id="quiz-intro">
+                <div class="quiz-header">
+                    <span class="quiz-category">Money</span>
+                    <h1>What's Your Money Personality?</h1>
+                    <p class="quiz-description">
+                        How you handle money says a lot about you! Are you the <strong>careful saver</strong>, 
+                        the <strong>generous spender</strong>, the <strong>strategic investor</strong>, or the 
+                        <strong>spontaneous shopper</strong>? Let's find out your financial vibe!
+                    </p>
+                    <div class="quiz-info">
+                        <span>🎯 10 Questions</span>
+                        <span>⏱️ 3 Minutes</span>
+                        <span>👥 156,234 taken</span>
+                    </div>
+                </div>
+                <button class="start-quiz-btn" onclick="startQuiz()">
+                    Start Quiz
+                    <span>→</span>
+                </button>
+            </div>
+
+            <div class="ad-container" id="ad-intro">
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-3212022468120924"
+                     data-ad-slot="9057164066"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+                <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+            </div>
+
+            <div class="quiz-container" id="quiz-container" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="question-counter">
+                    Question <span id="current-q">1</span> of <span id="total-q">10</span>
+                </div>
+                <div class="question-card" id="question-card">
+                    <h2 id="question-text"></h2>
+                    <div class="options-list" id="options-list"></div>
+                </div>
+            </div>
+
+            <div class="ad-container ad-midquiz" id="ad-mid" style="display: none;">
+                <p class="ad-label">Continue after this brief message</p>
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-3212022468120924"
+                     data-ad-slot="9057164066"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+                <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                <button class="continue-btn" onclick="continueQuiz()">Continue Quiz →</button>
+            </div>
+
+            <div class="quiz-results" id="quiz-results" style="display: none;">
+                <div class="result-card" id="result-card">
+                    <div class="result-emoji" id="result-emoji"></div>
+                    <h2 id="result-title"></h2>
+                    <p class="result-subtitle" id="result-subtitle"></p>
+                    <div class="result-description" id="result-description"></div>
+                    
+                    <div class="result-traits">
+                        <h3>Money Tips For You:</h3>
+                        <div class="traits-list" id="traits-list"></div>
+                    </div>
+
+                    <div class="result-share">
+                        <h3>Share Your Result!</h3>
+                        <div class="share-buttons">
+                            <a href="#" class="share-btn whatsapp" id="share-whatsapp">📱 WhatsApp</a>
+                            <a href="#" class="share-btn facebook" id="share-facebook">📘 Facebook</a>
+                            <a href="#" class="share-btn twitter" id="share-twitter">🐦 Twitter</a>
+                        </div>
+                    </div>
+
+                    <div class="result-actions">
+                        <a href="/" class="action-btn secondary">Take Another Quiz</a>
+                        <button class="action-btn primary" onclick="retakeQuiz()">Retake This Quiz</button>
+                    </div>
+                </div>
+
+                <div class="ad-container">
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-3212022468120924"
+                         data-ad-slot="9057164066"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                </div>
+
+                <div class="related-quizzes">
+                    <h3>You Might Also Like</h3>
+                    <div class="related-grid">
+                        <a href="career-quiz.html" class="related-card">
+                            <span class="related-emoji">💼</span>
+                            <span>Career Path Quiz</span>
+                        </a>
+                        <a href="personality-quiz.html" class="related-card">
+                            <span class="related-emoji">🧠</span>
+                            <span>Personality Type Quiz</span>
+                        </a>
+                        <a href="nigerian-city-quiz.html" class="related-card">
+                            <span class="related-emoji">🇳🇬</span>
+                            <span>Nigerian City Quiz</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2024 QuizVibes. For entertainment purposes only.</p>
+                <div class="footer-links">
+                    <a href="privacy.html">Privacy</a>
+                    <a href="terms.html">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const questions = [
+            {
+                question: "Salary just hit your account! What's your first move?",
+                options: [
+                    { text: "Transfer a fixed amount to savings immediately", type: "saver" },
+                    { text: "Treat myself - I deserve it!", type: "spender" },
+                    { text: "Check my investment apps and allocate funds", type: "investor" },
+                    { text: "Pay bills and see what's left for fun", type: "balanced" }
+                ]
+            },
+            {
+                question: "You see something you want but don't need. What do you do?",
+                options: [
+                    { text: "Walk away - if it's not planned, it's not happening", type: "saver" },
+                    { text: "Buy it! Life is short", type: "spender" },
+                    { text: "Research if it's a good value first", type: "investor" },
+                    { text: "Sleep on it and decide tomorrow", type: "balanced" }
+                ]
+            },
+            {
+                question: "How do you feel about budgets?",
+                options: [
+                    { text: "I have a detailed spreadsheet", type: "saver" },
+                    { text: "Budgets kill the vibe", type: "spender" },
+                    { text: "I track every kobo - it's data!", type: "investor" },
+                    { text: "I have a rough idea of my spending", type: "balanced" }
+                ]
+            },
+            {
+                question: "Your friend asks to borrow money. You...",
+                options: [
+                    { text: "Feel uncomfortable - what about MY savings?", type: "saver" },
+                    { text: "Give it freely - money comes and goes", type: "spender" },
+                    { text: "Lend it but set clear repayment terms", type: "investor" },
+                    { text: "Help if I can, but within my limits", type: "balanced" }
+                ]
+            },
+            {
+                question: "What's your relationship with sales and discounts?",
+                options: [
+                    { text: "I only buy what's on sale or discounted", type: "saver" },
+                    { text: "If I want it, I buy it - sale or not", type: "spender" },
+                    { text: "I calculate the true value before buying", type: "investor" },
+                    { text: "Sales are nice but I don't go crazy", type: "balanced" }
+                ]
+            },
+            {
+                question: "Unexpected ₦100,000 comes your way. What happens?",
+                options: [
+                    { text: "Straight to savings - emergency fund!", type: "saver" },
+                    { text: "Time to upgrade my wardrobe or gadgets!", type: "spender" },
+                    { text: "Research the best investment opportunity", type: "investor" },
+                    { text: "Save some, spend some - balance is key", type: "balanced" }
+                ]
+            },
+            {
+                question: "How do you feel when checking your bank balance?",
+                options: [
+                    { text: "Proud when it's growing, stressed when it's not", type: "saver" },
+                    { text: "I try not to check too often honestly", type: "spender" },
+                    { text: "I check daily and track every transaction", type: "investor" },
+                    { text: "I check occasionally - no strong feelings", type: "balanced" }
+                ]
+            },
+            {
+                question: "Your approach to 'enjoyment' spending is...",
+                options: [
+                    { text: "Minimal - I find free or cheap ways to have fun", type: "saver" },
+                    { text: "You only live once! I spend on experiences", type: "spender" },
+                    { text: "I budget for entertainment like everything else", type: "investor" },
+                    { text: "I enjoy myself but try to stay reasonable", type: "balanced" }
+                ]
+            },
+            {
+                question: "What describes your current savings situation?",
+                options: [
+                    { text: "I have 6+ months emergency fund saved", type: "saver" },
+                    { text: "Savings? What savings? 😅", type: "spender" },
+                    { text: "I have savings AND investments growing", type: "investor" },
+                    { text: "I save when I can, it fluctuates", type: "balanced" }
+                ]
+            },
+            {
+                question: "How do you feel about owing money/debt?",
+                options: [
+                    { text: "I would never sleep well with debt", type: "saver" },
+                    { text: "Sometimes you have to borrow to live", type: "spender" },
+                    { text: "Good debt (investment) is different from bad debt", type: "investor" },
+                    { text: "I try to avoid it but sometimes it happens", type: "balanced" }
+                ]
+            }
+        ];
+
+        const results = {
+            saver: {
+                emoji: "🐷",
+                title: "The Super Saver",
+                subtitle: "You guard your money like a dragon guards gold!",
+                description: "Your bank account is your happy place! You get genuine joy from watching your savings grow and feel physically uncomfortable spending unnecessarily. While your discipline is admirable, remember that money is also meant to be enjoyed. It's okay to treat yourself sometimes - you've earned it!",
+                traits: ["Set a 'fun money' budget", "Invest some savings", "Treat yourself occasionally", "Balance is healthy", "Enjoy your hard work"]
+            },
+            spender: {
+                emoji: "🛍️",
+                title: "The Generous Spender",
+                subtitle: "YOLO is basically your financial philosophy!",
+                description: "Life is for living, and you LIVE! You believe money is meant to be enjoyed, shared, and spent on experiences and things that make you happy. While your generosity and zest for life is beautiful, having some savings for rainy days would give you more freedom to keep living your best life.",
+                traits: ["Start small savings", "Automate transfers", "Track spending weekly", "Wait 24hrs on big buys", "Build emergency fund"]
+            },
+            investor: {
+                emoji: "📈",
+                title: "The Strategic Investor",
+                subtitle: "You see money as a tool for building wealth!",
+                description: "You're playing the long game! Every kobo has a purpose in your grand financial plan. You probably know about compound interest, portfolio diversification, and have multiple income streams (or are working on them). You're likely to be financially free before most of your peers. Just remember to enjoy the journey too!",
+                traits: ["Diversify investments", "Take calculated risks", "Enjoy present moments", "Share knowledge", "Build passive income"]
+            },
+            balanced: {
+                emoji: "⚖️",
+                title: "The Balanced Spender",
+                subtitle: "You've found the middle ground with money!",
+                description: "You've cracked the code! You understand that money should be saved AND enjoyed. You're not obsessive about either extreme - you save for the future while living in the present. This balanced approach will serve you well in life. Keep doing what you're doing and maybe level up your investing knowledge!",
+                traits: ["Increase savings rate", "Learn about investing", "Keep enjoying life", "Track net worth", "Set bigger goals"]
+            }
+        };
+
+        let currentQuestion = 0;
+        let scores = { saver: 0, spender: 0, investor: 0, balanced: 0 };
+        let showingMidAd = false;
+
+        function startQuiz() {
+            document.getElementById('quiz-intro').style.display = 'none';
+            document.getElementById('ad-intro').style.display = 'none';
+            document.getElementById('quiz-container').style.display = 'block';
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('question-text').textContent = q.question;
+            document.getElementById('current-q').textContent = currentQuestion + 1;
+            document.getElementById('total-q').textContent = questions.length;
+            
+            const progress = ((currentQuestion) / questions.length) * 100;
+            document.getElementById('progress-fill').style.width = progress + '%';
+            
+            const optionsList = document.getElementById('options-list');
+            optionsList.innerHTML = '';
+            
+            q.options.forEach((option) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = option.text;
+                btn.onclick = () => selectOption(option.type);
+                optionsList.appendChild(btn);
+            });
+        }
+
+        function selectOption(type) {
+            scores[type]++;
+            currentQuestion++;
+            
+            if (currentQuestion === 5 && !showingMidAd) {
+                showingMidAd = true;
+                document.getElementById('quiz-container').style.display = 'none';
+                document.getElementById('ad-mid').style.display = 'block';
+                return;
+            }
+            
+            if (currentQuestion < questions.length) {
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function continueQuiz() {
+            document.getElementById('ad-mid').style.display = 'none';
+            document.getElementById('quiz-container').style.display = 'block';
+            showQuestion();
+        }
+
+        function showResults() {
+            document.getElementById('quiz-container').style.display = 'none';
+            document.getElementById('quiz-results').style.display = 'block';
+            
+            const dominant = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+            const result = results[dominant];
+            
+            document.getElementById('result-emoji').textContent = result.emoji;
+            document.getElementById('result-title').textContent = result.title;
+            document.getElementById('result-subtitle').textContent = result.subtitle;
+            document.getElementById('result-description').textContent = result.description;
+            
+            const traitsList = document.getElementById('traits-list');
+            traitsList.innerHTML = result.traits.map(t => `<span class="trait-tag">${t}</span>`).join('');
+            
+            const shareText = `My money personality is "${result.title}"! ${result.subtitle}`;
+            const shareUrl = window.location.href;
+            
+            document.getElementById('share-whatsapp').href = `https://wa.me/?text=${encodeURIComponent(shareText + ' ' + shareUrl)}`;
+            document.getElementById('share-facebook').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
+            document.getElementById('share-twitter').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
+        }
+
+        function retakeQuiz() {
+            currentQuestion = 0;
+            scores = { saver: 0, spender: 0, investor: 0, balanced: 0 };
+            showingMidAd = false;
+            document.getElementById('quiz-results').style.display = 'none';
+            document.getElementById('quiz-intro').style.display = 'block';
+            document.getElementById('ad-intro').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="What career path suits you best? Discover your ideal profession based on your personality with this fun quiz!">
+    <meta name="keywords" content="career quiz, job personality test, what job suits me, career path finder">
+    
+    <meta property="og:title" content="What Career Path Suits You Best? | QuizVibes">
+    <meta property="og:description" content="Discover your ideal profession based on your personality!">
+    
+    <title>What Career Path Suits You Best? | QuizVibes</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3212022468120924"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="/" class="logo">
+                <span class="logo-icon">🧠</span>
+                <span class="logo-text">QuizVibes</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="quiz-page">
+        <div class="container">
+            <div class="quiz-intro" id="quiz-intro">
+                <div class="quiz-header">
+                    <span class="quiz-category">Career</span>
+                    <h1>What Career Path Suits You Best?</h1>
+                    <p class="quiz-description">
+                        Not sure what career to pursue? This quiz analyzes your personality, preferences, and strengths 
+                        to suggest the career path that would make you happiest and most successful!
+                    </p>
+                    <div class="quiz-info">
+                        <span>🎯 12 Questions</span>
+                        <span>⏱️ 5 Minutes</span>
+                        <span>👥 195,423 taken</span>
+                    </div>
+                </div>
+                <button class="start-quiz-btn" onclick="startQuiz()">
+                    Start Quiz
+                    <span>→</span>
+                </button>
+            </div>
+
+            <div class="ad-container" id="ad-intro">
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-3212022468120924"
+                     data-ad-slot="9057164066"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+                <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+            </div>
+
+            <div class="quiz-container" id="quiz-container" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="question-counter">
+                    Question <span id="current-q">1</span> of <span id="total-q">12</span>
+                </div>
+                <div class="question-card" id="question-card">
+                    <h2 id="question-text"></h2>
+                    <div class="options-list" id="options-list"></div>
+                </div>
+            </div>
+
+            <div class="ad-container ad-midquiz" id="ad-mid" style="display: none;">
+                <p class="ad-label">Continue after this brief message</p>
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-3212022468120924"
+                     data-ad-slot="9057164066"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+                <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                <button class="continue-btn" onclick="continueQuiz()">Continue Quiz →</button>
+            </div>
+
+            <div class="quiz-results" id="quiz-results" style="display: none;">
+                <div class="result-card" id="result-card">
+                    <div class="result-emoji" id="result-emoji"></div>
+                    <h2 id="result-title"></h2>
+                    <p class="result-subtitle" id="result-subtitle"></p>
+                    <div class="result-description" id="result-description"></div>
+                    
+                    <div class="result-traits">
+                        <h3>Suggested Careers:</h3>
+                        <div class="traits-list" id="traits-list"></div>
+                    </div>
+
+                    <div class="result-share">
+                        <h3>Share Your Result!</h3>
+                        <div class="share-buttons">
+                            <a href="#" class="share-btn whatsapp" id="share-whatsapp">📱 WhatsApp</a>
+                            <a href="#" class="share-btn facebook" id="share-facebook">📘 Facebook</a>
+                            <a href="#" class="share-btn twitter" id="share-twitter">🐦 Twitter</a>
+                        </div>
+                    </div>
+
+                    <div class="result-actions">
+                        <a href="/" class="action-btn secondary">Take Another Quiz</a>
+                        <button class="action-btn primary" onclick="retakeQuiz()">Retake This Quiz</button>
+                    </div>
+                </div>
+
+                <div class="ad-container">
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-3212022468120924"
+                         data-ad-slot="9057164066"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                </div>
+
+                <div class="related-quizzes">
+                    <h3>You Might Also Like</h3>
+                    <div class="related-grid">
+                        <a href="personality-quiz.html" class="related-card">
+                            <span class="related-emoji">🧠</span>
+                            <span>Personality Type Quiz</span>
+                        </a>
+                        <a href="spending-quiz.html" class="related-card">
+                            <span class="related-emoji">💰</span>
+                            <span>Money Personality Quiz</span>
+                        </a>
+                        <a href="nigerian-city-quiz.html" class="related-card">
+                            <span class="related-emoji">🇳🇬</span>
+                            <span>Nigerian City Quiz</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2024 QuizVibes. For entertainment purposes only.</p>
+                <div class="footer-links">
+                    <a href="privacy.html">Privacy</a>
+                    <a href="terms.html">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const questions = [
+            {
+                question: "What type of work environment do you prefer?",
+                options: [
+                    { text: "A creative studio where ideas flow freely", type: "creative" },
+                    { text: "A corporate office with structure and order", type: "business" },
+                    { text: "A lab or tech space solving problems", type: "tech" },
+                    { text: "Anywhere I can help and connect with people", type: "social" }
+                ]
+            },
+            {
+                question: "What subject did you enjoy most in school?",
+                options: [
+                    { text: "Art, Music, or English", type: "creative" },
+                    { text: "Economics, Accounting, or Business Studies", type: "business" },
+                    { text: "Mathematics, Physics, or Computer Science", type: "tech" },
+                    { text: "Biology, Psychology, or Social Studies", type: "social" }
+                ]
+            },
+            {
+                question: "When facing a problem, you typically...",
+                options: [
+                    { text: "Think of creative, outside-the-box solutions", type: "creative" },
+                    { text: "Analyze the costs and benefits of each option", type: "business" },
+                    { text: "Break it down logically and find the technical solution", type: "tech" },
+                    { text: "Consider how it affects people and seek collaborative solutions", type: "social" }
+                ]
+            },
+            {
+                question: "What matters most to you in a job?",
+                options: [
+                    { text: "Creative freedom and self-expression", type: "creative" },
+                    { text: "Financial success and career growth", type: "business" },
+                    { text: "Innovation and solving complex problems", type: "tech" },
+                    { text: "Making a positive impact on people's lives", type: "social" }
+                ]
+            },
+            {
+                question: "How do you prefer to spend your free time?",
+                options: [
+                    { text: "Creating art, writing, or making music", type: "creative" },
+                    { text: "Reading about markets, investing, or business", type: "business" },
+                    { text: "Building things, coding, or exploring new tech", type: "tech" },
+                    { text: "Volunteering, socializing, or helping others", type: "social" }
+                ]
+            },
+            {
+                question: "Which skill do you consider your strongest?",
+                options: [
+                    { text: "Creativity and artistic vision", type: "creative" },
+                    { text: "Leadership and strategic thinking", type: "business" },
+                    { text: "Analytical thinking and problem-solving", type: "tech" },
+                    { text: "Communication and empathy", type: "social" }
+                ]
+            },
+            {
+                question: "What kind of recognition motivates you most?",
+                options: [
+                    { text: "Having my work appreciated and admired", type: "creative" },
+                    { text: "Being promoted and financially rewarded", type: "business" },
+                    { text: "Being known as an expert in my field", type: "tech" },
+                    { text: "Knowing I've changed someone's life for the better", type: "social" }
+                ]
+            },
+            {
+                question: "When working in a team, you usually...",
+                options: [
+                    { text: "Come up with the innovative ideas", type: "creative" },
+                    { text: "Take the lead and organize everyone", type: "business" },
+                    { text: "Handle the technical and complex parts", type: "tech" },
+                    { text: "Make sure everyone feels heard and valued", type: "social" }
+                ]
+            },
+            {
+                question: "What's your ideal workday like?",
+                options: [
+                    { text: "Different every day - no routine!", type: "creative" },
+                    { text: "Meetings, negotiations, and decision-making", type: "business" },
+                    { text: "Deep focus on complex projects", type: "tech" },
+                    { text: "Interacting with different people and helping them", type: "social" }
+                ]
+            },
+            {
+                question: "What would you do with ₦10 million?",
+                options: [
+                    { text: "Fund my creative project or art studio", type: "creative" },
+                    { text: "Invest it and start a business", type: "business" },
+                    { text: "Build something innovative or start a tech company", type: "tech" },
+                    { text: "Start a foundation or help my community", type: "social" }
+                ]
+            },
+            {
+                question: "Which Nigerian personality inspires you most?",
+                options: [
+                    { text: "Burna Boy or Chimamanda (creative excellence)", type: "creative" },
+                    { text: "Aliko Dangote (business success)", type: "business" },
+                    { text: "Paystack founders (tech innovation)", type: "tech" },
+                    { text: "Dora Akunyili (public service impact)", type: "social" }
+                ]
+            },
+            {
+                question: "How do you feel about routine work?",
+                options: [
+                    { text: "I hate it - I need variety and creativity", type: "creative" },
+                    { text: "It's fine if it leads to my goals", type: "business" },
+                    { text: "I like systematic approaches to complex problems", type: "tech" },
+                    { text: "It's okay as long as I'm helping people", type: "social" }
+                ]
+            }
+        ];
+
+        const results = {
+            creative: {
+                emoji: "🎨",
+                title: "The Creative Path",
+                subtitle: "You're meant to create, express, and inspire!",
+                description: "Your mind works in beautiful, unconventional ways. You see the world differently and have an innate need to create and express yourself. Traditional 9-5 corporate life would suffocate your spirit. You need a career that lets your imagination run wild and allows you to leave your unique mark on the world.",
+                traits: ["Graphic Designer", "Content Creator", "Musician/Artist", "Writer/Author", "Marketing Creative", "Film/Video Producer"]
+            },
+            business: {
+                emoji: "💼",
+                title: "The Business Path",
+                subtitle: "You're meant to lead, strategize, and build empires!",
+                description: "You have the mind of a business mogul. You think in terms of growth, profit, and strategy. You're not afraid of taking calculated risks and you have natural leadership abilities. Whether starting your own company or climbing the corporate ladder, business success is in your DNA.",
+                traits: ["Entrepreneur", "CEO/Manager", "Investment Banker", "Management Consultant", "Sales Director", "Business Analyst"]
+            },
+            tech: {
+                emoji: "💻",
+                title: "The Tech Path",
+                subtitle: "You're meant to innovate, build, and solve complex problems!",
+                description: "Your analytical mind and love for problem-solving make you perfect for the tech world. You enjoy diving deep into complex systems and finding elegant solutions. The tech industry offers unlimited potential for someone with your skills - from software development to data science to engineering.",
+                traits: ["Software Developer", "Data Scientist", "Engineer", "Product Manager", "Cybersecurity Expert", "AI/ML Specialist"]
+            },
+            social: {
+                emoji: "🤝",
+                title: "The Social Impact Path",
+                subtitle: "You're meant to help, heal, and transform lives!",
+                description: "Your greatest strength is your connection with people. You have natural empathy and a genuine desire to make the world better. Money alone won't fulfill you - you need to know that your work matters and is changing lives. Careers in healthcare, education, and social work are calling you.",
+                traits: ["Doctor/Nurse", "Teacher/Professor", "Social Worker", "HR Professional", "Therapist/Counselor", "NGO Leader"]
+            }
+        };
+
+        let currentQuestion = 0;
+        let scores = { creative: 0, business: 0, tech: 0, social: 0 };
+        let showingMidAd = false;
+
+        function startQuiz() {
+            document.getElementById('quiz-intro').style.display = 'none';
+            document.getElementById('ad-intro').style.display = 'none';
+            document.getElementById('quiz-container').style.display = 'block';
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('question-text').textContent = q.question;
+            document.getElementById('current-q').textContent = currentQuestion + 1;
+            document.getElementById('total-q').textContent = questions.length;
+            
+            const progress = ((currentQuestion) / questions.length) * 100;
+            document.getElementById('progress-fill').style.width = progress + '%';
+            
+            const optionsList = document.getElementById('options-list');
+            optionsList.innerHTML = '';
+            
+            q.options.forEach((option) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = option.text;
+                btn.onclick = () => selectOption(option.type);
+                optionsList.appendChild(btn);
+            });
+        }
+
+        function selectOption(type) {
+            scores[type]++;
+            currentQuestion++;
+            
+            if (currentQuestion === 6 && !showingMidAd) {
+                showingMidAd = true;
+                document.getElementById('quiz-container').style.display = 'none';
+                document.getElementById('ad-mid').style.display = 'block';
+                return;
+            }
+            
+            if (currentQuestion < questions.length) {
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function continueQuiz() {
+            document.getElementById('ad-mid').style.display = 'none';
+            document.getElementById('quiz-container').style.display = 'block';
+            showQuestion();
+        }
+
+        function showResults() {
+            document.getElementById('quiz-container').style.display = 'none';
+            document.getElementById('quiz-results').style.display = 'block';
+            
+            const dominant = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+            const result = results[dominant];
+            
+            document.getElementById('result-emoji').textContent = result.emoji;
+            document.getElementById('result-title').textContent = result.title;
+            document.getElementById('result-subtitle').textContent = result.subtitle;
+            document.getElementById('result-description').textContent = result.description;
+            
+            const traitsList = document.getElementById('traits-list');
+            traitsList.innerHTML = result.traits.map(t => `<span class="trait-tag">${t}</span>`).join('');
+            
+            const shareText = `I got "${result.title}" on the Career Path Quiz! ${result.subtitle}`;
+            const shareUrl = window.location.href;
+            
+            document.getElementById('share-whatsapp').href = `https://wa.me/?text=${encodeURIComponent(shareText + ' ' + shareUrl)}`;
+            document.getElementById('share-facebook').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
+            document.getElementById('share-twitter').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
+        }
+
+        function retakeQuiz() {
+            currentQuestion = 0;
+            scores = { creative: 0, business: 0, tech: 0, social: 0 };
+            showingMidAd = false;
+            document.getElementById('quiz-results').style.display = 'none';
+            document.getElementById('quiz-intro').style.display = 'block';
+            document.getElementById('ad-intro').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
+
